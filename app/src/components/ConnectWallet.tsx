@@ -17,13 +17,13 @@ export function ConnectWallet() {
   if (isConnected && address) {
     return (
       <div className="flex items-center gap-3">
-        <span className="text-sm font-mono text-zinc-600 dark:text-zinc-400">
+        <span className="text-sm font-mono text-[#a0a0a0]">
           {truncateAddress(address)}
         </span>
         <button
           type="button"
           onClick={() => disconnect()}
-          className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+          className="rounded-lg border border-[#2e373a] bg-[#1a2226] px-4 py-2 text-sm font-medium text-[#a0a0a0] transition-colors hover:border-[#3d4a4f] hover:text-white"
         >
           Disconnect
         </button>
@@ -40,7 +40,7 @@ export function ConnectWallet() {
     <button
       type="button"
       onClick={handleConnect}
-      className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+      className="w-full rounded-lg bg-[#25e06d] px-4 py-2.5 text-sm font-medium text-[#111618] transition-colors hover:bg-[#1fc55d]"
     >
       Connect Wallet
     </button>

@@ -23,14 +23,20 @@ export function ListingCard({
 }: ListingCardProps) {
   const content = (
     <>
-      <div className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+      <div className="text-lg font-semibold text-white">
         /{sendtag}
       </div>
       <div className="mt-2 flex items-center gap-2">
-        <span className="text-zinc-700 dark:text-zinc-300">
+        <span className="text-[#a0a0a0]">
           {formatPrice(price_wei)}
         </span>
-        <span className="rounded bg-zinc-200 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-600 dark:text-zinc-300">
+        <span
+          className={`rounded px-2 py-0.5 text-xs font-medium ${
+            payment_token === "USDC"
+              ? "bg-[#303e44] text-white"
+              : "bg-[#25e06d]/20 text-[#25e06d]"
+          }`}
+        >
           {payment_token}
         </span>
       </div>
@@ -41,7 +47,7 @@ export function ListingCard({
     return (
       <Link
         href={`/listings/${id}`}
-        className="block rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-700 dark:bg-zinc-800"
+        className="block rounded-xl border border-[#2e373a] bg-[#1a2226] p-4 transition-all hover:border-[#3d4a4f] hover:shadow-lg hover:shadow-black/20"
       >
         {content}
       </Link>
@@ -49,7 +55,7 @@ export function ListingCard({
   }
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+    <div className="rounded-xl border border-[#2e373a] bg-[#1a2226] p-4">
       {content}
     </div>
   );

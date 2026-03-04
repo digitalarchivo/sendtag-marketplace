@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import { ConnectWallet } from "@/components/ConnectWallet";
+import { AppLayout } from "@/components/AppLayout";
 import { useBuyListing } from "@/hooks/useBuyListing";
 
 function formatPrice(wei: string, decimals = 6): string {
@@ -35,88 +35,78 @@ export default function ListingPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900">
-        <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-            <Link href="/" className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-              Sendtag Marketplace
-            </Link>
-            <ConnectWallet />
-          </div>
-        </header>
-        <main className="mx-auto max-w-2xl px-4 py-12">
-          <div className="animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-700 h-48" />
-        </main>
-      </div>
+      <AppLayout>
+        <div className="p-6 lg:p-8">
+          <div className="animate-pulse rounded-xl bg-[#1a2226] h-64" />
+        </div>
+      </AppLayout>
     );
   }
 
   if (error || !listing) {
     return (
-      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900">
-        <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-            <Link href="/" className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-              Sendtag Marketplace
-            </Link>
-            <ConnectWallet />
-          </div>
-        </header>
-        <main className="mx-auto max-w-2xl px-4 py-12">
-          <p className="text-red-600 dark:text-red-400">
+      <AppLayout>
+        <div className="p-6 lg:p-8">
+          <p className="text-red-400">
             {error instanceof Error ? error.message : "Listing not found"}
           </p>
-          <Link href="/" className="mt-4 inline-block text-blue-600 hover:underline">
+          <Link
+            href="/"
+            className="mt-4 inline-block text-[#25e06d] hover:underline"
+          >
             ← Back to marketplace
           </Link>
-        </main>
-      </div>
+        </div>
+      </AppLayout>
     );
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900">
-      <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-          <Link href="/" className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-            Sendtag Marketplace
-          </Link>
-          <ConnectWallet />
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-2xl px-4 py-12">
-        <Link href="/" className="mb-6 inline-block text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
+    <AppLayout>
+      <div className="p-6 lg:p-8">
+        <Link
+          href="/"
+          className="mb-6 inline-block text-[#a0a0a0] hover:text-white"
+        >
           ← Back to marketplace
         </Link>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+        <div className="rounded-xl border border-[#2e373a] bg-[#1a2226] p-6">
+          <h1 className="text-2xl font-bold text-white">
             /{listing.sendtag}
           </h1>
           <div className="mt-4 flex items-center gap-3">
-            <span className="text-2xl font-semibold text-zinc-800 dark:text-zinc-200">
+            <span className="text-2xl font-semibold text-white">
               {formatPrice(listing.price_wei)} {listing.payment_token}
             </span>
+            <span
+              className={`rounded px-2 py-0.5 text-sm font-medium ${
+                listing.payment_token === "USDC"
+                  ? "bg-[#303e44] text-white"
+                  : "bg-[#25e06d]/20 text-[#25e06d]"
+              }`}
+            >
+              {listing.payment_token}
+            </span>
           </div>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-[#a0a0a0]">
             Seller: {listing.seller_address}
           </p>
 
           {buyError && (
-            <p className="mt-4 text-sm text-red-600 dark:text-red-400">{buyError}</p>
+            <p className="mt-4 text-sm text-red-400">{buyError}</p>
           )}
           <div className="mt-6">
             <button
               onClick={() => buy()}
               disabled={isPending}
-              className="w-full rounded-lg bg-blue-600 px-4 py-3 font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-lg bg-[#25e06d] px-4 py-3 font-medium text-[#111618] transition-colors hover:bg-[#1fc55d] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isPending ? "Processing..." : "Buy now"}
             </button>
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </AppLayout>
   );
 }
