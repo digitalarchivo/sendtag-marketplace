@@ -30,7 +30,13 @@ export async function GET(
       }
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
-    return NextResponse.json(data);
+    const listing_id_hex =
+      data?.listing_id instanceof Buffer
+        ? data.listing_id.toString("hex")
+        : typeof data?.listing_id === "string"
+          ? data.listing_id.replace(/^\\x/, "")
+          : null;
+    return NextResponse.json({ ...data, listing_id_hex });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unknown error";
     return NextResponse.json({ error: msg }, { status: 500 });

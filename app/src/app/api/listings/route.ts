@@ -22,7 +22,16 @@ export async function GET() {
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
-    return NextResponse.json(data);
+    const withHex = (data ?? []).map((row: { listing_id?: Buffer | string }) => ({
+      ...row,
+      listing_id_hex:
+        row.listing_id instanceof Buffer
+          ? row.listing_id.toString("hex")
+          : typeof row.listing_id === "string"
+            ? row.listing_id.replace(/^\\x/, "")
+            : null,
+    }));
+    return NextResponse.json(withHex);
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unknown error";
     return NextResponse.json({ error: msg }, { status: 500 });
@@ -69,7 +78,8 @@ export async function POST(request: NextRequest) {
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
-    return NextResponse.json(data);
+    const listing_id_hex = bytes.toString("hex");
+    return NextResponse.json({ ...data, listing_id_hex });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unknown error";
     return NextResponse.json({ error: msg }, { status: 500 });
