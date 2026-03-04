@@ -1,0 +1,5 @@
+{
+  "name": "sendtag-marketplace",
+  "private": true,
+  "workspaces": ["contracts", "app"]
+}
