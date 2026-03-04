@@ -66,4 +66,34 @@ contract SendtagEscrowTest is Test {
         assertEq(paymentToken.balanceOf(treasury), fee);
         assertEq(paymentToken.balanceOf(address(escrow)), 0);
     }
+
+    function test_refundBuyer_returnsFullAmountToBuyer() public {
+        vm.prank(buyer);
+        paymentToken.approve(address(escrow), AMOUNT);
+
+        vm.prank(buyer);
+        bytes32 saleId = escrow.depositForBuy(LISTING_ID, AMOUNT, address(paymentToken), seller);
+
+        uint256 buyerBalanceBefore = paymentToken.balanceOf(buyer);
+
+        vm.expectEmit(true, true, true, true);
+        emit ISendtagEscrow.RefundBuyer(saleId, buyer, AMOUNT);
+
+        vm.prank(owner);
+        escrow.refundBuyer(saleId);
+
+        assertEq(paymentToken.balanceOf(buyer), buyerBalanceBefore + AMOUNT);
+        assertEq(paymentToken.balanceOf(address(escrow)), 0);
+    }
+
+    function test_releaseToSeller_revertsWhenNotOwner() public {
+        vm.prank(buyer);
+        paymentToken.approve(address(escrow), AMOUNT);
+        vm.prank(buyer);
+        bytes32 saleId = escrow.depositForBuy(LISTING_ID, AMOUNT, address(paymentToken), seller);
+
+        vm.prank(buyer);
+        vm.expectRevert("SendtagEscrow: not owner");
+        escrow.releaseToSeller(saleId, ISendtagEscrow.SaleType.FixedPrice);
+    }
 }
